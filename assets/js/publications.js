@@ -72,7 +72,8 @@ const PUBLICATIONS = [
     year: 2026,
     type: "journal",
     area: "computing",
-    links: { arxiv: "https://arxiv.org/abs/2511.13256" },
+    links: { article: "https://www.sciencedirect.com/science/article/pii/S0375960126009588" },
+    selected: true,
   },
   {
     title: "Quantifying total correlations in quantum systems through the Pearson correlation coefficient",
@@ -155,7 +156,6 @@ const PUBLICATIONS = [
     type: "journal",
     area: "communication",
     links: { article: "https://doi.org/10.1038/s41467-023-40438-z" },
-    selected: true,
   },
   {
     title: "On the equivalence between squeezing and entanglement potential for two-mode Gaussian states",
@@ -236,7 +236,6 @@ const PUBLICATIONS = [
     type: "journal",
     area: "entanglement",
     links: { article: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.99.052337" },
-    selected: true,
   },
   {
     title: "Entanglement properties of a measurement-based entanglement distillation experiment",

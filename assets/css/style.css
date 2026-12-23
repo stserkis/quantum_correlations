@@ -98,7 +98,7 @@ a:hover { color: var(--accent); }
 
 /* ---------- Hero ---------- */
 
-.hero { padding: 56px 0 72px; }
+.hero { padding: 56px 0 16px; }
 .hero-grid {
   display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center;
 }
@@ -134,6 +134,18 @@ a:hover { color: var(--accent); }
     repeating-linear-gradient(45deg, #efe5d8 0 12px, #f5ede2 12px 24px);
   color: var(--faint); font-size: 14px;
 }
+/* No group photo: the text uses the full width */
+.hero-grid:not(:has(.hero-figure)) { grid-template-columns: 1fr; }
+.hero-grid:not(:has(.hero-figure)) .lede { max-width: none; }
+
+/* Home page: space below every section. Change only this number. */
+body[data-page="home"] { --gap: 56px; }
+body[data-page="home"] .hero,
+body[data-page="home"] .section { padding-bottom: var(--gap); }
+body[data-page="home"] .section { padding-top: 0; }
+body[data-page="home"] .hero .lede { margin-bottom: 0; }
+body[data-page="home"] .site-footer { margin-top: 0; }
+.hero .lede:last-child { margin-bottom: 24px; }
 
 /* ---------- Logo banner (home) ---------- */
 
