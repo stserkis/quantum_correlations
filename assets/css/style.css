@@ -99,7 +99,7 @@ a:hover { color: var(--accent); }
 
 .hero { padding: 56px 0 16px; }
 .hero-grid {
-  display: grid; grid-template-columns: 1.15fr .85fr; gap: 64px; align-items: center;
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; align-items: center;
 }
 .eyebrow {
   font-size: 12px; letter-spacing: .14em; text-transform: uppercase;
@@ -113,7 +113,7 @@ a:hover { color: var(--accent); }
 .affiliation a { color: var(--text); }
 .lede {
   font-size: clamp(20px, 2.2vw, 24px); line-height: 1.45; letter-spacing: -.01em;
-  margin: 0 0 28px; max-width: 34ch;
+  margin: 0 0 28px;
 }
 .link-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; font-size: 15px; }
 .link-row a { padding-right: 14px; }
@@ -133,9 +133,11 @@ a:hover { color: var(--accent); }
     repeating-linear-gradient(45deg, #efe5d8 0 12px, #f5ede2 12px 24px);
   color: var(--faint); font-size: 14px;
 }
-/* No group photo: the text uses the full width */
-.hero-grid:not(:has(.hero-figure)) { grid-template-columns: 1fr; }
-.hero-grid:not(:has(.hero-figure)) .lede { max-width: none; }
+/* The text is full width by default. Only if a group photo is added, and the screen is
+   wide enough, does it move to a column beside the photo. */
+@media (min-width: 901px) {
+  .hero-grid:has(.hero-figure) { grid-template-columns: 1.15fr .85fr; gap: 64px; }
+}
 
 /* ---------- Logo banner (home) ---------- */
 
@@ -284,6 +286,14 @@ a.pub-title:hover { color: var(--accent); }
 .person .topic-line { font-size: 14px; margin: 0 0 8px; }
 .person .links, .pi .links { display: flex; gap: 12px; font-size: 13px; }
 .person .links a, .pi .links a { color: var(--accent); }
+/* The dots are part of each link's own text line, so they always sit level with the words.
+   Links wrap as whole items, and the dot at the start of each row is clipped off. */
+.pi .links { flex-wrap: wrap; gap: 6px 0; margin-left: -24px; clip-path: inset(-6px -6px -6px 18px); }
+.pi .links a { margin-left: 24px; white-space: nowrap; }
+.pi .links a::before {
+  content: "·"; display: inline-block; width: 24px; margin-left: -24px;
+  text-align: center; color: var(--faint);
+}
 
 .avatar {
   display: grid; place-items: center; overflow: hidden;
@@ -334,7 +344,6 @@ a.pub-title:hover { color: var(--accent); }
 /* ---------- Responsive ---------- */
 
 @media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; gap: 40px; }
   .cards { gap: 14px; }
   .cards .card { padding: 20px 18px 22px; }
   .theme { grid-template-columns: 1fr; gap: 20px; }
