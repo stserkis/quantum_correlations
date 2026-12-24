@@ -25,7 +25,7 @@ Everything in `[square brackets]` is a placeholder. Search for `[` to find them 
 - **Publications:** edit the `PUBLICATIONS` array in `assets/js/publications.js`.
   Set `selected: true` to also show a paper on the Home page. Add members' names to
   `GROUP_MEMBERS` so they appear in bold.
-- **Research areas:** the keys in `AREAS` (`entanglement`, `communication`, `computing`) must match
+- **Research areas:** the keys in `AREAS` (`theory`, `applications`) must match
   the `id`s on `research.html` and the `?area=` links.
 - **Team photos:** put square images in `assets/img/team/` and replace the initials inside
   `<div class="avatar">` with `<img src="assets/img/team/name.jpg" alt="Name">`.
