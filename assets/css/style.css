@@ -287,8 +287,10 @@ a.pub-title:hover { color: var(--accent); }
 .person .links, .pi .links { display: flex; gap: 12px; font-size: 13px; }
 .person .links a, .pi .links a { color: var(--accent); }
 /* The dots are part of each link's own text line, so they always sit level with the words.
-   Links wrap as whole items, and the dot at the start of each row is clipped off. */
-.pi .links { flex-wrap: wrap; gap: 6px 0; margin-left: -24px; clip-path: inset(-6px -6px -6px 18px); }
+   .links-row is shifted left, so the dot at the start of each row falls outside .links and is
+   hidden: dots show only between links. (The padding/margin pair leaves room for letters like g.) */
+.pi .links { display: block; overflow: hidden; padding: 6px 0; margin: -6px 0; }
+.pi .links-row { display: flex; flex-wrap: wrap; margin-left: -24px; }
 .pi .links a { margin-left: 24px; white-space: nowrap; }
 .pi .links a::before {
   content: "·"; display: inline-block; width: 24px; margin-left: -24px;
