@@ -11,16 +11,16 @@ const GROUP_MEMBERS = [
 ];
 
 // Research areas — keys are used in `area` below and in URLs
-// (e.g. publications.html?area=entanglement).
+// (e.g. publications.html?area=theory).
 const AREAS = {
-  entanglement: "Entanglement Theory",
-  communication: "Quantum Communication",
-  computing: "Quantum Computing",
+  theory: "Theory",
+  applications: "Applications",
 };
 
 // type: "journal" | "conference" | "preprint" | "workshop" | "thesis"
 // selected: true  -> also shown on the Home page
-// area: a key from AREAS; leave it out if none fits (the paper then shows under "All areas")
+// area: "theory" or "applications", or both: ["theory", "applications"];
+//       leave it out if none fits (the paper then shows only under "All areas")
 // links: any of { article, arxiv, doi, pdf, repository, code, slides }; the first of
 //        doi / article / arxiv / pdf / repository is also used for the title link
 // collaboration: optional, shown before the author list, e.g. "Photonic Inc. (...)"
@@ -33,7 +33,7 @@ const PUBLICATIONS = [
     venue: "arXiv:2611.28373 (2026)",
     year: 2026,
     type: "preprint",
-    area: "communication",
+    area: "applications",
     links: { arxiv: "https://arxiv.org/abs/2611.28373" },
   },
   {
@@ -42,7 +42,7 @@ const PUBLICATIONS = [
     venue: "arXiv:2604.25861 (2026)",
     year: 2026,
     type: "preprint",
-    area: "computing",
+    area: "applications",
     links: { arxiv: "https://arxiv.org/abs/2604.25861" },
     selected: true,
   },
@@ -53,7 +53,7 @@ const PUBLICATIONS = [
     venue: "arXiv:2406.01704 (2024)",
     year: 2024,
     type: "preprint",
-    area: "computing",
+    area: "applications",
     links: { arxiv: "https://arxiv.org/abs/2406.01704" },
   },
   {
@@ -62,7 +62,7 @@ const PUBLICATIONS = [
     venue: "Computation 14, 307 (2026)",
     year: 2026,
     type: "journal",
-    area: "computing",
+    area: "applications",
     links: { article: "https://www.mdpi.com/2079-3197/14/12/307" },
   },
   {
@@ -71,7 +71,7 @@ const PUBLICATIONS = [
     venue: "Physics Letters A 599, 132286 (2026)",
     year: 2026,
     type: "journal",
-    area: "computing",
+    area: "applications",
     links: { article: "https://www.sciencedirect.com/science/article/pii/S0375960126009588" },
     selected: true,
   },
@@ -81,7 +81,7 @@ const PUBLICATIONS = [
     venue: "Physics Letters A 543, 130432 (2025)",
     year: 2025,
     type: "journal",
-    area: "entanglement",
+    area: "theory",
     links: { article: "https://www.sciencedirect.com/science/article/pii/S0375960125002129" },
   },
   {
@@ -90,7 +90,7 @@ const PUBLICATIONS = [
     venue: "Physics Letters A 553, 130649 (2025)",
     year: 2025,
     type: "journal",
-    area: "communication",
+    area: ["theory", "applications"],
     links: { article: "https://www.sciencedirect.com/science/article/abs/pii/S0375960125004293" },
   },
   {
@@ -99,7 +99,7 @@ const PUBLICATIONS = [
     venue: "Physical Review Applied 22, 054070 (2024)",
     year: 2024,
     type: "journal",
-    area: "communication",
+    area: "applications",
     links: { article: "https://journals.aps.org/prapplied/abstract/10.1103/PhysRevApplied.22.054070" },
   },
   {
@@ -108,7 +108,7 @@ const PUBLICATIONS = [
     venue: "Physics Letters A 519, 129635 (2024)",
     year: 2024,
     type: "journal",
-    area: "entanglement",
+    area: "theory",
     links: { article: "https://www.sciencedirect.com/science/article/pii/S0375960124003293" },
     selected: true,
   },
@@ -118,7 +118,7 @@ const PUBLICATIONS = [
     venue: "Physical Review Research 6, 023263 (2024)",
     year: 2024,
     type: "journal",
-    area: "computing",
+    area: "applications",
     links: { article: "https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.6.023263" },
   },
   {
@@ -127,7 +127,7 @@ const PUBLICATIONS = [
     venue: "Journal of Physical Chemistry A 128, 709 (2024)",
     year: 2024,
     type: "journal",
-    area: "entanglement",
+    area: "theory",
     links: { article: "https://pubs.acs.org/doi/10.1021/acs.jpca.3c05779" },
   },
   {
@@ -136,7 +136,7 @@ const PUBLICATIONS = [
     venue: "Quantum 8, 1218 (2024)",
     year: 2024,
     type: "journal",
-    area: "communication",
+    area: "applications",
     links: { article: "https://quantum-journal.org/papers/q-2024-01-04-1218/" },
   },
   {
@@ -145,7 +145,7 @@ const PUBLICATIONS = [
     venue: "Physical Review Research 5, 033171 (2023)",
     year: 2023,
     type: "journal",
-    area: "communication",
+    area: "applications",
     links: { article: "https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.5.033171" },
   },
   {
@@ -154,7 +154,7 @@ const PUBLICATIONS = [
     venue: "Nature Communications 14, 4745 (2023)",
     year: 2023,
     type: "journal",
-    area: "communication",
+    area: "applications",
     links: { article: "https://doi.org/10.1038/s41467-023-40438-z" },
   },
   {
@@ -163,7 +163,7 @@ const PUBLICATIONS = [
     venue: "Scientific Reports 13, 11722 (2023)",
     year: 2023,
     type: "journal",
-    area: "entanglement",
+    area: "theory",
     links: { article: "https://www.nature.com/articles/s41598-023-38572-1" },
   },
   {
@@ -172,7 +172,7 @@ const PUBLICATIONS = [
     venue: "NPJ Quantum Information 9 (2023)",
     year: 2023,
     type: "journal",
-    area: "communication",
+    area: "applications",
     links: { article: "https://www.nature.com/articles/s41534-023-00698-5" },
   },
   {
@@ -181,6 +181,7 @@ const PUBLICATIONS = [
     venue: "Physical Review A 103, 062413 (2021)",
     year: 2021,
     type: "journal",
+    area: "applications",
     links: { article: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.103.062413" },
   },
   {
@@ -189,7 +190,7 @@ const PUBLICATIONS = [
     venue: "Physical Review A 102, 052418 (2020)",
     year: 2020,
     type: "journal",
-    area: "entanglement",
+    area: "theory",
     links: { article: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.102.052418" },
   },
   {
@@ -198,7 +199,7 @@ const PUBLICATIONS = [
     venue: "Physical Review A 102, 042408 (2020)",
     year: 2020,
     type: "journal",
-    area: "entanglement",
+    area: "theory",
     links: { article: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.102.042408" },
   },
   {
@@ -207,7 +208,7 @@ const PUBLICATIONS = [
     venue: "Physical Review A 101, 042320 (2020)",
     year: 2020,
     type: "journal",
-    area: "entanglement",
+    area: "theory",
     links: { article: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.101.042320" },
   },
   {
@@ -216,7 +217,7 @@ const PUBLICATIONS = [
     venue: "Physical Review Research 2, 013208 (2020)",
     year: 2020,
     type: "journal",
-    area: "communication",
+    area: "applications",
     links: { article: "https://journals.aps.org/prresearch/abstract/10.1103/PhysRevResearch.2.013208" },
   },
   {
@@ -225,7 +226,7 @@ const PUBLICATIONS = [
     venue: "Physical Review A 100, 042301 (2019)",
     year: 2019,
     type: "journal",
-    area: "communication",
+    area: "applications",
     links: { article: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.100.042301" },
   },
   {
@@ -234,7 +235,7 @@ const PUBLICATIONS = [
     venue: "Physical Review A 99, 052337 (2019)",
     year: 2019,
     type: "journal",
-    area: "entanglement",
+    area: "theory",
     links: { article: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.99.052337" },
   },
   {
@@ -243,7 +244,7 @@ const PUBLICATIONS = [
     venue: "Physical Review A 99, 042304 (2019)",
     year: 2019,
     type: "journal",
-    area: "entanglement",
+    area: "theory",
     links: { article: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.99.042304" },
   },
   {
@@ -252,7 +253,7 @@ const PUBLICATIONS = [
     venue: "Physical Review A 98, 052335 (2018)",
     year: 2018,
     type: "journal",
-    area: "communication",
+    area: "applications",
     links: { article: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.98.052335" },
   },
   {
@@ -261,7 +262,7 @@ const PUBLICATIONS = [
     venue: "Physical Review A 96, 062338 (2017)",
     year: 2017,
     type: "journal",
-    area: "entanglement",
+    area: "theory",
     links: { article: "https://journals.aps.org/pra/abstract/10.1103/PhysRevA.96.062338" },
   },
   {
@@ -270,6 +271,7 @@ const PUBLICATIONS = [
     venue: "International Journal of Theoretical Physics 54, 1481-1491 (2015)",
     year: 2015,
     type: "journal",
+    area: "theory",
     links: { article: "http://link.springer.com/article/10.1007/s10773-014-2345-9" },
   },
   {
@@ -278,6 +280,7 @@ const PUBLICATIONS = [
     venue: "Physics Letters A 378, 497-504 (2014)",
     year: 2014,
     type: "journal",
+    area: "theory",
     links: { article: "http://dx.doi.org/10.1016/j.physleta.2013.12.004" },
   },
   {
@@ -286,7 +289,7 @@ const PUBLICATIONS = [
     venue: "PhD thesis, The University of Queensland (2020). Supervised by T. C. Ralph and A. P. Lund",
     year: 2020,
     type: "thesis",
-    area: "entanglement",
+    area: ["theory", "applications"],
     links: { repository: "https://espace.library.uq.edu.au/view/UQ:2b6d70e" },
   },
 ];
@@ -384,7 +387,7 @@ function renderPublicationsPage(root) {
     const q = searchable(state.q.trim());
     const items = PUBLICATIONS.filter(
       (p) =>
-        (state.area === "all" || p.area === state.area) &&
+        (state.area === "all" || [].concat(p.area || []).includes(state.area)) &&
         (state.type === "all" || p.type === state.type) &&
         (!q || searchable([p.title, p.venue, p.collaboration || "", p.authors.join(" ")].join(" ")).includes(q))
     ).sort((a, b) => b.year - a.year);

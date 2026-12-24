@@ -47,7 +47,7 @@ a:hover { color: var(--accent); }
 }
 .skip-link:focus { left: 16px; }
 
-/* ---------- Header (centered navigation) ---------- */
+/* ---------- Header (navigation on the right) ---------- */
 
 .site-header {
   position: sticky; top: 0; z-index: 50;
@@ -61,7 +61,7 @@ a:hover { color: var(--accent); }
 
 .header-inner {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   gap: 24px;
   align-items: center;
   height: 76px;
@@ -73,7 +73,8 @@ a:hover { color: var(--accent); }
   justify-self: start;
 }
 
-.main-nav { display: flex; gap: 6px; justify-self: center; }
+/* the negative margin lines the last link up with the right edge of the page content */
+.main-nav { display: flex; gap: 6px; justify-self: end; margin-right: -14px; }
 .main-nav a {
   font-size: 15px; color: var(--muted);
   padding: 7px 14px; border-radius: 999px;
@@ -81,8 +82,6 @@ a:hover { color: var(--accent); }
 }
 .main-nav a:hover { color: var(--text); background: rgba(0,0,0,.04); }
 .main-nav a[aria-current="page"] { color: var(--text); font-weight: 500; }
-
-.header-spacer { justify-self: end; }
 
 .nav-toggle {
   display: none; justify-self: end;
@@ -138,15 +137,6 @@ a:hover { color: var(--accent); }
 .hero-grid:not(:has(.hero-figure)) { grid-template-columns: 1fr; }
 .hero-grid:not(:has(.hero-figure)) .lede { max-width: none; }
 
-/* Home page: space below every section. Change only this number. */
-body[data-page="home"] { --gap: 56px; }
-body[data-page="home"] .hero,
-body[data-page="home"] .section { padding-bottom: var(--gap); }
-body[data-page="home"] .section { padding-top: 0; }
-body[data-page="home"] .hero .lede { margin-bottom: 0; }
-body[data-page="home"] .site-footer { margin-top: 0; }
-.hero .lede:last-child { margin-bottom: 24px; }
-
 /* ---------- Logo banner (home) ---------- */
 
 .hero .hero-logo { margin: 0 0 56px; line-height: 0; }   /* bottom space = hero top padding */
@@ -171,7 +161,7 @@ body[data-page="home"] .site-footer { margin-top: 0; }
 
 /* ---------- Research cards ---------- */
 
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
 .card {
   background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow);
   padding: 26px 26px 24px; display: flex; flex-direction: column;
@@ -254,25 +244,43 @@ a.pub-title:hover { color: var(--accent); }
 
 /* ---------- Teaching ---------- */
 
-.courses { border-top: 1px solid var(--line); }
-.course {
-  display: grid; grid-template-columns: 150px 1fr auto; gap: 24px; align-items: baseline;
-  padding: 20px 0; border-bottom: 1px solid var(--line);
-}
-.course-code { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
-.course h3 { font-size: 17px; margin: 0 0 4px; font-weight: 600; }
-.course p { margin: 0; color: var(--muted); font-size: 15px; }
-.course-term { font-size: 14px; color: var(--muted); white-space: nowrap; }
+.course + .course { margin-top: 72px; }
+.course h2 { font-size: 30px; line-height: 1.2; letter-spacing: -.025em; font-weight: 600; margin: 0 0 8px; }  /* same as .section-head h2 */
+.course p { margin: 0; color: var(--muted); font-size: 16px; }
 .course-links { display: flex; gap: 12px; margin-top: 6px; font-size: 13px; }
 .course-links a { color: var(--accent); }
+.course p a:hover, .course-links a:hover { text-decoration: underline; }
+
+.lectures { list-style: none; margin: 24px 0 0; padding: 0; border-top: 1px solid var(--line); counter-reset: lecture; }
+.lectures li { counter-increment: lecture; border-bottom: 1px solid var(--line); }
+.lectures a { display: flex; gap: 16px; padding: 12px 0; font-size: 16px; }
+.lectures a::before { content: counter(lecture); flex: 0 0 22px; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+.materials { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.materials li { border-bottom: 1px solid var(--line); }
+.materials a { display: block; padding: 14px 0; font-size: 16px; }
+
+/* ---------- Seminars (entries reuse .course) ---------- */
+
+.details { margin: 16px 0 14px; font-size: 15px; }
+.details div { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 3px 0; }
+.details dt { color: var(--muted); }
+.details dd { margin: 0; }
+.details + .course-links { font-size: 15px; }
 
 /* ---------- Team ---------- */
 
+/* The photo is a square as tall as the text beside it. main.js measures the text and sets
+   --pi-photo; the value here is only the starting size before the script runs. */
 .pi {
-  display: grid; grid-template-columns: 220px 1fr; gap: 40px; align-items: start;
+  --pi-photo: 269px;
+  display: grid; grid-template-columns: var(--pi-photo) minmax(0, 1fr); gap: 40px; align-items: start;
   background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 32px;
 }
-.pi .avatar { width: 220px; height: 220px; border-radius: 18px; font-size: 48px; }
+.pi .avatar { width: var(--pi-photo); height: var(--pi-photo); border-radius: 18px; font-size: 48px; }
+/* trims the blank space above the name and below the links, so letters meet the photo edges */
+.pi-bio > h3 { text-box: trim-start cap alphabetic; }
+.pi-bio > .links a { text-box: trim-end cap alphabetic; }
 .pi h3 { font-size: 26px; margin: 0 0 2px; letter-spacing: -.02em; }
 .pi .role { color: var(--muted); margin: 0 0 16px; }
 .pi p { margin: 0 0 16px; }
@@ -290,7 +298,7 @@ a.pub-title:hover { color: var(--accent); }
   background: linear-gradient(140deg, #ecdfcd, #f7f0e6);
   color: #b98a76; font-weight: 600; letter-spacing: -.02em;
 }
-.avatar img { width: 100%; height: 100%; object-fit: cover; }
+.avatar img { min-height: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .alumni { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); columns: 2; column-gap: 40px; }
 .alumni li { padding: 12px 0; border-bottom: 1px solid var(--line); break-inside: avoid; font-size: 15px; }
@@ -341,14 +349,18 @@ a.pub-title:hover { color: var(--accent); }
   .contact-grid { grid-template-columns: 1fr; }
 }
 
-/* menu collapses earlier now that there are six links */
+/* below this width the text is too narrow to match a square photo, so the photo goes on top */
+@media (max-width: 1000px) {
+  .pi { --pi-photo: 220px; grid-template-columns: 1fr; gap: 28px; }
+}
+
+/* menu collapses earlier now that there are seven links */
 @media (max-width: 880px) {
   .header-inner { grid-template-columns: 1fr auto; height: 64px; }
-  .header-spacer { display: none; }
   .nav-toggle { display: inline-flex; }
   .main-nav {
     position: absolute; top: 64px; left: 0; right: 0;
-    flex-direction: column; gap: 0; padding: 8px 20px 16px; justify-self: stretch;
+    flex-direction: column; gap: 0; padding: 8px 20px 16px; justify-self: stretch; margin-right: 0;
     background: var(--bg); border-bottom: 1px solid var(--line);
     display: none;
   }
@@ -362,14 +374,13 @@ a.pub-title:hover { color: var(--accent); }
   .hero .hero-logo { margin-bottom: 32px; }
   .hero-logo img { width: 74%; }
   .cards { grid-template-columns: 1fr; }
-  .pi { grid-template-columns: 1fr; padding: 24px; }
-  .pi .avatar { width: 140px; height: 140px; }
+  .pi { --pi-photo: 180px; padding: 24px; }
   .alumni { columns: 1; }
-  .course { grid-template-columns: 1fr; gap: 4px; }
+  .course + .course { margin-top: 56px; }
   .callout { grid-template-columns: 1fr; padding: 28px; }
   .callout .btn { justify-self: start; }
   .section { padding: 40px 0; }
-  .section-head h2 { font-size: 26px; }
+  .section-head h2, .course h2 { font-size: 26px; }
   .page-head { padding: 44px 0 20px; }
   .page-head p:not(.eyebrow) { font-size: 17px; }
   .theme { padding: 36px 0; }
@@ -385,6 +396,6 @@ a.pub-title:hover { color: var(--accent); }
   .nav-toggle { width: 44px; height: 44px; }
   .chip { padding: 9px 16px; }
   .search { font-size: 16px; padding: 10px 16px; }
-  .pub-links a, .person .links a, .pi .links a, .theme-aside a, .more-link { display: inline-block; padding: 6px 0; }
+  .course-links a, .pub-links a, .person .links a, .pi .links a, .theme-aside a, .more-link { display: inline-block; padding: 6px 0; }
   .footer-grid a { padding: 5px 0; }
 }

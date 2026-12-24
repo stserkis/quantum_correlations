@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Teaching · Quantum Correlations Lab</title>
   <meta name="description" content="Courses taught by members of the Quantum Correlations Lab.">
-  <!-- Hidden for now: not linked from the site. Delete the next line when the page goes live. -->
-  <meta name="robots" content="noindex">
   <meta name="theme-color" content="#f7f1e9">
   <meta name="color-scheme" content="light only">
   <link rel="icon" href="assets/img/favicon.png" type="image/svg+xml">
@@ -25,13 +23,11 @@
         <a href="index.html" data-page="home">Home</a>
         <a href="research.html" data-page="research">Research</a>
         <a href="publications.html" data-page="publications">Publications</a>
-        <!-- Teaching is hidden for now; remove these comment marks to show it again
         <a href="teaching.html" data-page="teaching">Teaching</a>
-        -->
+        <a href="seminars.html" data-page="seminars">Seminars</a>
         <a href="team.html" data-page="team">Team</a>
         <a href="contact.html" data-page="contact">Contact</a>
       </nav>
-      <span class="header-spacer" aria-hidden="true"></span>
       <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
     </div>
   </header>
@@ -39,61 +35,74 @@
   <main id="main">
     <header class="page-head">
       <div class="container">
-        <p class="eyebrow">Teaching</p>
+        <p class="eyebrow"></p>
         <h1>Courses</h1>
-        <p>Courses taught by members of the lab at [University Name], from introductory quantum mechanics
-          to graduate courses in quantum information.</p>
+        <p>Lecture notes from courses taught by <a href="team.html">Spyros Tserkis</a>.</p>
       </div>
     </header>
 
-    <section class="section" aria-labelledby="current-h">
+    <!-- The PDFs live in assets/pdf/. Replace the placeholder files there, keeping the same file names.
+         When a course is taught again, overwrite its PDFs and update the year next to the university. -->
+    <section class="section" aria-label="Courses" style="padding-top:24px">
       <div class="container">
-        <div class="section-head"><h2 id="current-h">Current courses</h2></div>
         <div class="courses">
         <article class="course">
-          <span class="course-code">[PHYS 000]</span>
-          <div>
-            <h3>Quantum Information Theory</h3>
-            <p>Graduate course: qubits, entanglement, quantum channels and an introduction to quantum cryptography.</p>
-            <div class="course-links"><a href="#">Syllabus</a><a href="#">Lecture notes</a></div>
-          </div>
-          <span class="course-term">Fall 2026 · Prof. [PI Name]</span>
+          <h2>Quantum Mechanics II</h2>
+          <p><a href="https://duth.gr/en/schools/physics-en/" target="_blank" rel="noopener">Democritus University of Thrace</a> · in Greek · 2025</p>
+          <ol class="lectures" lang="el">
+            <li><a href="assets/pdf/Lecture_1.pdf" target="_blank" rel="noopener">Γραμμική Άλγεβρα (Μέρος Ι)</a></li>
+            <li><a href="assets/pdf/Lecture_2.pdf" target="_blank" rel="noopener">Γραμμική Άλγεβρα (Μέρος ΙΙ)</a></li>
+            <li><a href="assets/pdf/Lecture_3.pdf" target="_blank" rel="noopener">Κβαντική Ιδιότητα, Κατάσταση, και Μέτρηση</a></li>
+            <li><a href="assets/pdf/Lecture_4.pdf" target="_blank" rel="noopener">Αρχή Απροσδιοριστίας</a></li>
+            <li><a href="assets/pdf/Lecture_5.pdf" target="_blank" rel="noopener">Χρονική Εξέλιξη Κβαντικής Κατάστασης</a></li>
+            <li><a href="assets/pdf/Lecture_6.pdf" target="_blank" rel="noopener">Στροφορμή (Μέρος Ι)</a></li>
+            <li><a href="assets/pdf/Lecture_7.pdf" target="_blank" rel="noopener">Στροφορμή (Μέρος ΙΙ)</a></li>
+            <li><a href="assets/pdf/Lecture_8.pdf" target="_blank" rel="noopener">Σπιν (Μέρος Ι)</a></li>
+            <li><a href="assets/pdf/Lecture_9.pdf" target="_blank" rel="noopener">Σπιν (Μέρος ΙΙ)</a></li>
+            <li><a href="assets/pdf/Lecture_10.pdf" target="_blank" rel="noopener">Σύνθεση Στροφορμών (Μέρος Ι)</a></li>
+            <li><a href="assets/pdf/Lecture_11.pdf" target="_blank" rel="noopener">Σύνθεση Στροφορμών (Μέρος ΙΙ)</a></li>
+            <li><a href="assets/pdf/Lecture_12.pdf" target="_blank" rel="noopener">Διεμπλοκή και Παράδοξο EPR</a></li>
+            <li><a href="assets/pdf/Lecture_13.pdf" target="_blank" rel="noopener">Ταυτοτικά Σωματίδια</a></li>
+          </ol>
         </article>
         <article class="course">
-          <span class="course-code">[PHYS 000]</span>
-          <div>
-            <h3>Quantum Mechanics II</h3>
-            <p>Undergraduate course: angular momentum, perturbation theory, identical particles and scattering.</p>
-            <div class="course-links"><a href="#">Syllabus</a><a href="#">Lecture notes</a></div>
-          </div>
-          <span class="course-term">Spring 2027 · Prof. [PI Name]</span>
+          <h2>Quantum Systems, Information, and Entanglement</h2>
+          <p><a href="https://cqn-erc.arizona.edu/" target="_blank" rel="noopener">Center for Quantum Networks</a> · in English · 2022</p>
+          <ol class="lectures">
+            <li><a href="assets/pdf/CQN_Lecture_1.pdf" target="_blank" rel="noopener">Introduction to Quantum Systems</a></li>
+            <li><a href="assets/pdf/CQN_Lecture_2.pdf" target="_blank" rel="noopener">Teleportation and Entanglement</a></li>
+            <li><a href="assets/pdf/CQN_Lecture_3.pdf" target="_blank" rel="noopener">Decoherence and Quantum Networks</a></li>
+          </ol>
         </article>
-        <article class="course">
-          <span class="course-code">[PHYS 000]</span>
-          <div>
-            <h3>Seminar on Quantum Correlations</h3>
-            <p>Reading seminar on recent papers in nonlocality, steering and quantum networks. Open to master's and PhD students.</p>
-            <div class="course-links"><a href="#">Syllabus</a><a href="#">Lecture notes</a></div>
+        </div>
+      </div>
+    </section>
+    
+    <section class="section" aria-labelledby="material-h">
+      <div class="container">
+        <div class="callout">
+          <h2 id="material-h" style="margin:0">Further material</h2>
+          <div style="display:flex; flex-wrap:wrap; gap:12px">
+            <a class="btn" href="assets/pdf/Suggested_Bibliography.pdf" target="_blank" rel="noopener">Suggested Bibliography</a>
+            <a class="btn" href="assets/pdf/Latex_Notation.pdf" target="_blank" rel="noopener">LaTeX Macros and Notation</a>
           </div>
-          <span class="course-term">Every semester · [Postdoc Name]</span>
-        </article>
         </div>
       </div>
     </section>
 
-    <section class="section" aria-labelledby="theses-h">
-      <div class="container">
-        <div class="section-head"><h2 id="theses-h">Student projects &amp; theses</h2></div>
-        <div class="callout">
-          <div>
-            <h2>Bachelor's and master's theses</h2>
-            <p>We supervise thesis projects in entanglement theory, quantum communication and quantum computing.
-              Some familiarity with linear algebra and quantum mechanics is enough to get started.</p>
-          </div>
-          <a class="btn" href="contact.html">Get in touch</a>
-        </div>
-      </div>
-    </section>
+<!--    <section class="section" aria-labelledby="theses-h">-->
+<!--      <div class="container">-->
+<!--        <div class="section-head"><h2 id="theses-h">Student projects &amp; theses</h2></div>-->
+<!--        <div class="callout">-->
+<!--          <div>-->
+<!--            <h2>Bachelor's and master's theses</h2>-->
+<!--            <p>We supervise thesis projects in entanglement theory, quantum communication and quantum computing.-->
+<!--              Some familiarity with linear algebra and quantum mechanics is enough to get started.</p>-->
+<!--          </div>-->
+<!--          <a class="btn" href="contact.html">Get in touch</a>-->
+<!--        </div>-->
+<!--      </div>-->
+<!--    </section>-->
   </main>
 
   <footer class="site-footer">

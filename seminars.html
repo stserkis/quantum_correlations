@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seminars · Quantum Correlations Lab</title>
+  <meta name="description" content="Seminars of the Quantum Correlations Lab.">
+  <meta name="theme-color" content="#f7f1e9">
+  <meta name="color-scheme" content="light only">
+  <link rel="icon" href="assets/img/favicon.png" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    /* horizontal lines between seminars */
+    .courses { border-top: 1px solid var(--line); }
+    .courses .course { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: baseline; margin: 0; padding: 28px 0; border-bottom: 1px solid var(--line); }
+    .course-code { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
+    .course h3 { font-size: 17px; margin: 0 0 4px; font-weight: 600; }
+    .course p { font-size: 15px; }
+    @media (max-width: 760px) { .courses .course { grid-template-columns: 1fr; gap: 4px; } }
+  </style>
+</head>
+<body data-page="seminars">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="Quantum Correlations Lab — home">Quantum Correlations Lab</a>
+      <nav class="main-nav" aria-label="Main">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="research.html" data-page="research">Research</a>
+        <a href="publications.html" data-page="publications">Publications</a>
+        <a href="teaching.html" data-page="teaching">Teaching</a>
+        <a href="seminars.html" data-page="seminars">Seminars</a>
+        <a href="team.html" data-page="team">Team</a>
+        <a href="contact.html" data-page="contact">Contact</a>
+      </nav>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false"><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <header class="page-head">
+      <div class="container">
+        <p class="eyebrow"></p>
+        <h1>Seminars</h1>
+        <p>Talks and recordings.</p>
+      </div>
+    </header>
+
+    <section class="section" aria-label="Seminars" style="padding-top:24px">
+      <div class="container">
+        <div class="courses">
+
+        <!-- ===== One seminar. To add another, copy this whole <article> block; newest first. ===== -->
+        <article class="course">
+          <span class="course-code">2026</span>
+          <div>
+            <h3>Quantum Cryptography and Quantum-Safe Security</h3>
+            <dl class="details">
+              <div><dt>Speaker</dt><dd>Spyros Tserkis</dd></div>
+              <div><dt>Language</dt><dd>Greek</dd></div>
+              <div><dt>Date</dt><dd>July 8, 2026</dd></div>
+              <div><dt>Event</dt><dd>61st Summer School of NCSR "Demokritos"</dd></div>
+              <div><dt>Location</dt><dd>NCSR "Demokritos"</dd></div>
+            </dl>
+            <!-- Replace # with the video address, e.g. https://www.youtube.com/watch?v=... -->
+            <div class="course-links"><a href="https://www.blod.gr/lectures/quantum-cryptography-and-quantum-safe-security/" target="_blank" rel="noopener">Watch the video</a></div>
+          </div>
+        </article>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">© <span data-year>2026</span> Quantum Correlations Lab</div>
+  </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
