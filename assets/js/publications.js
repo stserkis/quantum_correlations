@@ -34,7 +34,7 @@ const PUBLICATIONS = [
     year: 2026,
     type: "preprint",
     area: "applications",
-    links: { arxiv: "https://arxiv.org/abs/2611.28373" },
+    links: { Preprint: "https://arxiv.org/abs/2611.28373" },
   },
   {
     title: "Minimum Toffoli depth for the multi-controlled Toffoli gate via teleportation",
@@ -43,7 +43,7 @@ const PUBLICATIONS = [
     year: 2026,
     type: "preprint",
     area: "applications",
-    links: { arxiv: "https://arxiv.org/abs/2604.25861" },
+    links: { Preprint: "https://arxiv.org/abs/2604.25861" },
     selected: true,
   },
   {
@@ -54,7 +54,7 @@ const PUBLICATIONS = [
     year: 2024,
     type: "preprint",
     area: "applications",
-    links: { arxiv: "https://arxiv.org/abs/2406.01704" },
+    links: { Preprint: "https://arxiv.org/abs/2406.01704" },
   },
   {
     title: "Quantum Algorithms for Computational Fluid Dynamics",
@@ -90,7 +90,7 @@ const PUBLICATIONS = [
     venue: "Physics Letters A 553, 130649 (2025)",
     year: 2025,
     type: "journal",
-    area: ["theory", "applications"],
+    area: "theory",
     links: { article: "https://www.sciencedirect.com/science/article/abs/pii/S0375960125004293" },
   },
   {

@@ -12,15 +12,12 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/style.css">
-  <style>
-    /* horizontal lines between seminars */
-    .courses { border-top: 1px solid var(--line); }
-    .courses .course { display: grid; grid-template-columns: 150px 1fr; gap: 24px; align-items: baseline; margin: 0; padding: 28px 0; border-bottom: 1px solid var(--line); }
-    .course-code { font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 500; }
-    .course h3 { font-size: 17px; margin: 0 0 4px; font-weight: 600; }
-    .course p { font-size: 15px; }
-    @media (max-width: 760px) { .courses .course { grid-template-columns: 1fr; gap: 4px; } }
-  </style>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W53CGPB5"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
 </head>
 <body data-page="seminars">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -52,25 +49,37 @@
 
     <section class="section" aria-label="Seminars" style="padding-top:24px">
       <div class="container">
-        <div class="courses">
 
-        <!-- ===== One seminar. To add another, copy this whole <article> block; newest first. ===== -->
-        <article class="course">
-          <span class="course-code">2026</span>
-          <div>
-            <h3>Quantum Cryptography and Quantum-Safe Security</h3>
-            <dl class="details">
-              <div><dt>Speaker</dt><dd>Spyros Tserkis</dd></div>
-              <div><dt>Language</dt><dd>Greek</dd></div>
-              <div><dt>Date</dt><dd>July 8, 2026</dd></div>
-              <div><dt>Event</dt><dd>61st Summer School of NCSR "Demokritos"</dd></div>
-              <div><dt>Location</dt><dd>NCSR "Demokritos"</dd></div>
-            </dl>
-            <!-- Replace # with the video address, e.g. https://www.youtube.com/watch?v=... -->
-            <div class="course-links"><a href="https://www.blod.gr/lectures/quantum-cryptography-and-quantum-safe-security/" target="_blank" rel="noopener">Watch the video</a></div>
-          </div>
-        </article>
+        <div class="pub-list-wrap">
+        <h2 class="year-heading">2026</h2>
+        <div class="pub-list">
 
+          <article class="pub">
+            <a class="pub-title" href="https://www.blod.gr/lectures/quantum-cryptography-and-quantum-safe-security/" target="_blank" rel="noopener">Quantum Cryptography and Quantum-Safe Security</a>
+            <div class="pub-authors">Spyros Tserkis</div>
+            <div class="pub-meta">
+              <span class="pub-type">Greek</span>
+              <span>61st Summer School of NCSR "Demokritos", NCSR "Demokritos" (July 8, 2026)</span>
+              <span class="pub-links"><a href="https://www.blod.gr/lectures/quantum-cryptography-and-quantum-safe-security/" target="_blank" rel="noopener">Video</a></span>
+            </div>
+          </article>
+
+        </div>
+
+        <h2 class="year-heading">2025</h2>
+        <div class="pub-list">
+
+          <article class="pub">
+            <a class="pub-title" href="https://www.youtube.com/watch?v=uTr0CqmhU_Y" target="_blank" rel="noopener">The Imprint of Reality on Structure</a>
+            <div class="pub-authors">Spyros Tserkis</div>
+            <div class="pub-meta">
+              <span class="pub-type">Greek</span>
+              <span>Colloquium, Aristotle University of Thessaloniki (December 3, 2025)</span>
+              <span class="pub-links"><a href="https://www.youtube.com/watch?v=uTr0CqmhU_Y" target="_blank" rel="noopener">Video</a></span>
+            </div>
+          </article>
+
+        </div>
         </div>
       </div>
     </section>

@@ -260,14 +260,6 @@ a.pub-title:hover { color: var(--accent); }
 .materials li { border-bottom: 1px solid var(--line); }
 .materials a { display: block; padding: 14px 0; font-size: 16px; }
 
-/* ---------- Seminars (entries reuse .course) ---------- */
-
-.details { margin: 16px 0 14px; font-size: 15px; }
-.details div { display: grid; grid-template-columns: 90px 1fr; gap: 16px; padding: 3px 0; }
-.details dt { color: var(--muted); }
-.details dd { margin: 0; }
-.details + .course-links { font-size: 15px; }
-
 /* ---------- Team ---------- */
 
 /* The photo is a square as tall as the text beside it. main.js measures the text and sets
