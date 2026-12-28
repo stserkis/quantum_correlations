@@ -184,6 +184,10 @@ a:hover { color: var(--accent); }
 .pub-list { border-top: 1px solid var(--line); }
 .pub { padding: 20px 0; border-bottom: 1px solid var(--line); }
 .pub-title { font-weight: 500; font-size: 16.5px; line-height: 1.4; margin: 0 0 4px; display: block; }
+/* Seminars: language label to the right of the title */
+.pub-head { margin: 0 0 4px; line-height: 1.4; }
+.pub-head .pub-title { display: inline; }
+.pub-head .pub-type { margin-left: 8px; white-space: nowrap; }
 a.pub-title:hover { color: var(--accent); }
 .pub-authors { font-size: 14.5px; color: var(--muted); margin: 0 0 3px; }
 .pub-authors strong { color: var(--text); font-weight: 600; }
@@ -230,13 +234,28 @@ a.pub-title:hover { color: var(--accent); }
 
 /* ---------- Research page ---------- */
 
-.theme { display: grid; grid-template-columns: 260px 1fr; gap: 48px; padding: 48px 0; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
-.theme-aside h2 { font-size: 26px; letter-spacing: -.02em; line-height: 1.2; margin: 0 0 10px; }
+.theme { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 72px; padding: 56px 0 60px; border-top: 1px solid var(--line); scroll-margin-top: 90px; }
+.theme-aside h2 { font-size: 30px; letter-spacing: -.025em; line-height: 1.2; margin: 0 0 14px; font-weight: 600; }
+.theme-aside p { font-size: 20px; line-height: 1.45; letter-spacing: -.01em; margin: 0 0 20px; max-width: 34ch; text-wrap: pretty; }
 .theme-aside a { font-size: 14px; color: var(--accent); }
-.theme-body > p { font-size: 18px; margin: 0 0 28px; }
-.topic { padding: 18px 0; border-top: 1px dashed var(--line); scroll-margin-top: 90px; }
-.topic h3 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
-.topic p { color: var(--muted); margin: 0; font-size: 16px; }
+.theme-aside a:hover { text-decoration: underline; }
+
+/* Topics are a bulleted list; each bullet is a small drawing in the style of the logo */
+.topics { list-style: none; margin: 0; padding: 0; display: grid; gap: 36px; align-content: start; }
+.topic { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 24px; align-items: center; scroll-margin-top: 90px; }
+.topic h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 4px; font-weight: 600; }
+.topic p { color: var(--muted); margin: 0; font-size: 16px; line-height: 1.5; }
+
+.glyph { --brick: #964b33; display: block; width: 72px; height: 72px; fill: none; stroke-linejoin: round; }  /* brick = the logo's own fill */
+.glyph .fill-brick, .glyph .fill-sand, .glyph .fill-bg, .glyph .line { stroke: var(--text); stroke-width: 1.3; }
+.glyph .fill-brick, .glyph .flat-brick { fill: var(--brick); }
+.glyph .fill-sand { fill: var(--accent-soft); }
+.glyph .fill-bg { fill: var(--bg); }
+.glyph .link { stroke: var(--text); stroke-width: 2; }
+.glyph .band-edge { stroke: var(--text); stroke-width: 7.6; }   /* a wide dark line under a narrower one = outlined band */
+.glyph .band { stroke-width: 5; }
+.glyph .band.brick { stroke: var(--brick); }
+.glyph .band.sand { stroke: var(--accent-soft); }
 
 .funding { display: flex; flex-wrap: wrap; gap: 12px; }
 .funding span {
@@ -348,7 +367,8 @@ a.pub-title:hover { color: var(--accent); }
 @media (max-width: 900px) {
   .cards { gap: 14px; }
   .cards .card { padding: 20px 18px 22px; }
-  .theme { grid-template-columns: 1fr; gap: 20px; }
+  .theme { grid-template-columns: 1fr; gap: 36px; }
+  .theme-aside p { max-width: 48ch; }
   .contact-grid { grid-template-columns: 1fr; }
 }
 
@@ -386,7 +406,12 @@ a.pub-title:hover { color: var(--accent); }
   .section-head h2, .course h2 { font-size: 26px; }
   .page-head { padding: 44px 0 20px; }
   .page-head p:not(.eyebrow) { font-size: 17px; }
-  .theme { padding: 36px 0; }
+  .theme { padding: 36px 0 40px; }
+  .theme-aside h2 { font-size: 26px; }
+  .theme-aside p { font-size: 18px; margin-bottom: 14px; }
+  .topics { gap: 28px; }
+  .topic { grid-template-columns: 56px minmax(0, 1fr); gap: 18px; }
+  .glyph { width: 56px; height: 56px; }
   .people { grid-template-columns: 1fr 1fr; gap: 24px 16px; }
   .link-row { gap: 0 22px; }
   .link-row a { padding: 6px 0; }

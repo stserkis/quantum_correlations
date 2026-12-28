@@ -21,8 +21,8 @@ const AREAS = {
 // selected: true  -> also shown on the Home page
 // area: "theory" or "applications", or both: ["theory", "applications"];
 //       leave it out if none fits (the paper then shows only under "All areas")
-// links: any of { article, arxiv, doi, pdf, repository, code, slides }; the first of
-//        doi / article / arxiv / pdf / repository is also used for the title link
+// links: any of { article, preprint, arxiv, doi, pdf, repository, code, slides }; the first of
+//        doi / article / preprint / arxiv / pdf / repository is also used for the title link
 // collaboration: optional, shown before the author list, e.g. "Photonic Inc. (...)"
 // Use "…" as an author to shorten a long list.
 // Within a year, papers appear in the order they are listed here.
@@ -34,7 +34,7 @@ const PUBLICATIONS = [
     year: 2026,
     type: "preprint",
     area: "applications",
-    links: { Preprint: "https://arxiv.org/abs/2611.28373" },
+    links: { preprint: "https://arxiv.org/abs/2611.28373" },
   },
   {
     title: "Minimum Toffoli depth for the multi-controlled Toffoli gate via teleportation",
@@ -43,7 +43,7 @@ const PUBLICATIONS = [
     year: 2026,
     type: "preprint",
     area: "applications",
-    links: { Preprint: "https://arxiv.org/abs/2604.25861" },
+    links: { preprint: "https://arxiv.org/abs/2604.25861" },
     selected: true,
   },
   {
@@ -54,7 +54,7 @@ const PUBLICATIONS = [
     year: 2024,
     type: "preprint",
     area: "applications",
-    links: { Preprint: "https://arxiv.org/abs/2406.01704" },
+    links: { preprint: "https://arxiv.org/abs/2406.01704" },
   },
   {
     title: "Quantum Algorithms for Computational Fluid Dynamics",
@@ -329,7 +329,7 @@ function formatAuthors(list) {
 }
 
 function renderPub(p, { showType = true } = {}) {
-  const main = p.links && (p.links.doi || p.links.article || p.links.arxiv || p.links.pdf || p.links.repository);
+  const main = p.links && (p.links.doi || p.links.article || p.links.preprint || p.links.arxiv || p.links.pdf || p.links.repository);
   const title = main
     ? `<a class="pub-title" href="${escapeHtml(main)}" target="_blank" rel="noopener">${escapeHtml(p.title)}</a>`
     : `<span class="pub-title">${escapeHtml(p.title)}</span>`;
